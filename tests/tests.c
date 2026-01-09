@@ -237,6 +237,14 @@ main(void)
         TEST("missing integer terminator");
     }
 
+    {
+        const char str[] = "i1";
+        struct expect seq[] = {
+            {BENCODE_ERROR_EOF},
+        };
+        TEST("missing integer terminator 2");
+    }
+
     /* String tests */
 
     {
