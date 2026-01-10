@@ -112,7 +112,7 @@ main(void)
     {
         const char str[] = "";
         struct expect seq[] = {
-            {BENCODE_ERROR_EOF}
+            {BENCODE_ERROR_EOF},
         };
         TEST("empty");
     }
@@ -121,7 +121,7 @@ main(void)
         const char str[] = "i0e ";
         struct expect seq[] = {
             {BENCODE_INTEGER, "0"},
-            {BENCODE_ERROR_INVALID}
+            {BENCODE_ERROR_INVALID},
         };
         TEST("trailing garbage");
     }
@@ -129,7 +129,7 @@ main(void)
     {
         const char str[] = " i0e";
         struct expect seq[] = {
-            {BENCODE_ERROR_INVALID}
+            {BENCODE_ERROR_INVALID},
         };
         TEST("leading garbage");
     }
@@ -243,6 +243,7 @@ main(void)
         const char str[] = "5:hello";
         struct expect seq[] = {
             {BENCODE_STRING, "hello"},
+            {BENCODE_DONE},
         };
         TEST("string");
     }
@@ -251,6 +252,7 @@ main(void)
         const char str[] = "0:";
         struct expect seq[] = {
             {BENCODE_STRING, ""},
+            {BENCODE_DONE},
         };
         TEST("empty string");
     }
@@ -258,7 +260,7 @@ main(void)
     {
         const char str[] = "01:x";
         struct expect seq[] = {
-            {BENCODE_ERROR_INVALID}
+            {BENCODE_ERROR_INVALID},
         };
         TEST("leading zero string");
     }
@@ -266,7 +268,7 @@ main(void)
     {
         const char str[] = "2:x";
         struct expect seq[] = {
-            {BENCODE_ERROR_EOF}
+            {BENCODE_ERROR_EOF},
         };
         TEST("truncated string");
     }
@@ -274,7 +276,7 @@ main(void)
     {
         const char str[] = "1000000000000000000000000000000000000000:x";
         struct expect seq[] = {
-            {BENCODE_ERROR_EOF}
+            {BENCODE_ERROR_EOF},
         };
         TEST("ridiculous string");
     }
@@ -282,7 +284,7 @@ main(void)
     {
         const char str[] = "5hello";
         struct expect seq[] = {
-            {BENCODE_ERROR_INVALID}
+            {BENCODE_ERROR_INVALID},
         };
         TEST("missing colon");
     }
@@ -293,7 +295,8 @@ main(void)
         const char str[] = "le";
         struct expect seq[] = {
             {BENCODE_LIST_BEGIN},
-            {BENCODE_LIST_END}
+            {BENCODE_LIST_END},
+            {BENCODE_DONE},
         };
         TEST("empty list");
     }
@@ -303,7 +306,8 @@ main(void)
         struct expect seq[] = {
             {BENCODE_LIST_BEGIN},
             {BENCODE_INTEGER, "0"},
-            {BENCODE_LIST_END}
+            {BENCODE_LIST_END},
+            {BENCODE_DONE}
         };
         TEST("single element list");
     }
@@ -314,7 +318,8 @@ main(void)
             {BENCODE_LIST_BEGIN},
             {BENCODE_INTEGER, "0"},
             {BENCODE_STRING, "hello"},
-            {BENCODE_LIST_END}
+            {BENCODE_LIST_END},
+            {BENCODE_DONE}
         };
         TEST("double element list");
     }
@@ -329,7 +334,8 @@ main(void)
             {BENCODE_LIST_BEGIN},
             {BENCODE_LIST_END},
             {BENCODE_LIST_END},
-            {BENCODE_LIST_END}
+            {BENCODE_LIST_END},
+            {BENCODE_DONE},
         };
         TEST("nested list");
     }
@@ -338,7 +344,7 @@ main(void)
         const char str[] = "l";
         struct expect seq[] = {
             {BENCODE_LIST_BEGIN},
-            {BENCODE_ERROR_EOF}
+            {BENCODE_ERROR_EOF},
         };
         TEST("truncated list");
     }
@@ -348,7 +354,7 @@ main(void)
         struct expect seq[] = {
             {BENCODE_LIST_BEGIN},
             {BENCODE_INTEGER, "0"},
-            {BENCODE_ERROR_EOF}
+            {BENCODE_ERROR_EOF},
         };
         TEST("truncated list 2");
     }
@@ -358,7 +364,7 @@ main(void)
         struct expect seq[] = {
             {BENCODE_LIST_BEGIN},
             {BENCODE_LIST_END},
-            {BENCODE_ERROR_INVALID}
+            {BENCODE_ERROR_INVALID},
         };
         TEST("list extra terminator");
     }
@@ -369,7 +375,8 @@ main(void)
         const char str[] = "de";
         struct expect seq[] = {
             {BENCODE_DICT_BEGIN},
-            {BENCODE_DICT_END}
+            {BENCODE_DICT_END},
+            {BENCODE_DONE},
         };
         TEST("empty dictionary");
     }
@@ -380,7 +387,8 @@ main(void)
             {BENCODE_DICT_BEGIN},
             {BENCODE_STRING, "hello"},
             {BENCODE_INTEGER, "42"},
-            {BENCODE_DICT_END}
+            {BENCODE_DICT_END},
+            {BENCODE_DONE},
         };
         TEST("simple dictionary");
     }
@@ -393,7 +401,8 @@ main(void)
             {BENCODE_INTEGER, "42"},
             {BENCODE_STRING, "xxxx"},
             {BENCODE_STRING, ""},
-            {BENCODE_DICT_END}
+            {BENCODE_DICT_END},
+            {BENCODE_DONE},
         };
         TEST("simple dictionary 2");
     }
@@ -409,7 +418,8 @@ main(void)
             {BENCODE_DICT_END},
             {BENCODE_STRING, "x"},
             {BENCODE_INTEGER, "-1"},
-            {BENCODE_DICT_END}
+            {BENCODE_DICT_END},
+            {BENCODE_DONE},
         };
         TEST("nested dictionary");
     }
