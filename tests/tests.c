@@ -501,6 +501,43 @@ main(void)
         TEST("missing value 2");
     }
 
+    /* Multiple documents */
+
+    {
+        const char str[] = "i0e1:x";
+        struct expect seq[] = {
+            {BENCODE_INTEGER, "0"},
+            {BENCODE_STRING, "x"},
+            {BENCODE_DONE},
+        };
+        TEST("multiple scalars");
+    }
+
+    {
+        const char str[] = "dele";
+        struct expect seq[] = {
+            {BENCODE_DICT_BEGIN},
+            {BENCODE_DICT_END},
+            {BENCODE_LIST_BEGIN},
+            {BENCODE_LIST_END},
+            {BENCODE_DONE},
+        };
+        TEST("multiple collections");
+    }
+
+    {
+        const char str[] = "dei0ele0:";
+        struct expect seq[] = {
+            {BENCODE_DICT_BEGIN},
+            {BENCODE_DICT_END},
+            {BENCODE_INTEGER, "0"},
+            {BENCODE_LIST_BEGIN},
+            {BENCODE_LIST_END},
+            {BENCODE_STRING, ""},
+        };
+        TEST("mixed");
+    }
+
     printf("%d pass, %d fail\n", count_pass, count_fail);
     return count_fail ? EXIT_FAILURE : EXIT_SUCCESS;
 }
