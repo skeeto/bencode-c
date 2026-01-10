@@ -197,8 +197,11 @@ bencode_next(struct bencode *ctx)
             if (!ctx->size)
                 return BENCODE_ERROR_INVALID;
             i = --ctx->size;
-            if (ctx->stack[i].flags & BENCODE_FLAG_DICT)
+            if (ctx->stack[i].flags & BENCODE_FLAG_DICT) {
+                ctx->tok = ctx->buf + 1;
                 return BENCODE_DICT_END;
+            }
+            ctx->tok = ctx->buf + 1;
             return BENCODE_LIST_END;
         case 0x69: /* i */
             return bencode_integer(ctx);
